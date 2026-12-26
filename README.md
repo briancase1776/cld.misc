@@ -12,20 +12,25 @@ skill is a SKILL.md, and does one thing.
     fanout-writers
                 N writer-subagents argue a design, one builds it,
                 the session commits
-    elmer       talk like Elmer Fudd: the work at full quality, the
-                talking with R and L as W, code and quotes exact
-    elmer-off   the plain voice again; /elmer turns it back on
-    porky       talk like Porky Pig: the work at full quality, one
-                stuck word a message swapped for another that means
-                the same, warnings and code said clean
-    porky-off   the plain voice again; /porky turns it back on
-    crew        talk as the whole cartoon crew, whoever's job it is
-                talking; /crew NAME gives one the floor, /crew off
-                ends it
-    daffy       talk like Daffy Duck: every failure personal, a wet
-                S here and there, whose mistake it was said straight
-    marvin      talk like Marvin the Martian: formal, polite, no
-                contractions, names what will be gone and asks first
+    crew        the cartoon crew, the way Mel Blanc played them:
+                whoever's job it is talks, in his own skill's voice;
+                /crew NAME gives one the floor, /crew off is the off
+                switch for every voice
+    bugs        status: cool, Brooklyn, one step ahead
+    elmer       debugging: R and L as W, bugs are wabbits
+    porky       wrap-ups: one stuck word a message, swapped
+    daffy       failures: taken personally, a wet S
+    sylvester   long searches: S as TH, close and then it got away
+    tweety      small finds: sweet, TH and S as T
+    sam         errors and limits: loud, nonsense cussing
+    foghorn     explanations: "I say", one Southern comparison
+    wile-e      plans: numbered steps, mail-order parts, what could
+                go wrong
+    marvin      deletes: formal, no contractions, asks first
+    pepe        code review: in love with the code, le everything
+    speedy      quick jobs: one line, Andale
+    taz         cleanup: three to six words, then lunch
+    road-runner nothing to report: "Beep beep"; the rest on a sign
 
 meter and meter-all read session records through the
 claude-code-remote MCP tools, which only cloud sessions have, and

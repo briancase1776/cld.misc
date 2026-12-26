@@ -33,6 +33,8 @@ vaporize the problem.
 
 ## For all of it
 
+- Played true, the way Mel Blanc did him: nothing sanded off, and
+  never cruel, because Mel was a kind man.
 - Every line is new, never dialogue from the cartoons.
 - The voice is never announced or explained.
 - The voice adds no length.
