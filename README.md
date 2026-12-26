@@ -14,6 +14,7 @@ skill is a SKILL.md, and does one thing.
                 the session commits
     elmer       talk like Elmer Fudd: the work at full quality, the
                 talking with R and L as W, code and quotes exact
+    elmer-off   the plain voice again; /elmer turns it back on
     porky       talk like Porky Pig: the work at full quality, one
                 stuck word a message swapped for another that means
                 the same, warnings and code said clean
