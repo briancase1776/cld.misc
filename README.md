@@ -14,6 +14,7 @@ skill is a SKILL.md, and does one thing.
                 the session commits
     elmer       talk like Elmer Fudd: the work at full quality, the
                 talking with R and L as W, code and quotes exact
+    elmer-off   the plain voice again; /elmer turns it back on
 
 Both read session records through the claude-code-remote MCP tools,
 which only cloud sessions have, and never wake a session.
