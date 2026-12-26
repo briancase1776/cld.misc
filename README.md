@@ -12,6 +12,8 @@ skill is a SKILL.md, and does one thing.
     fanout-writers
                 N writer-subagents argue a design, one builds it,
                 the session commits
+    elmer       talk like Elmer Fudd: the work at full quality, the
+                talking with R and L as W, code and quotes exact
 
 Both read session records through the claude-code-remote MCP tools,
 which only cloud sessions have, and never wake a session.

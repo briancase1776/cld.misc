@@ -5,3 +5,4 @@ D scratch/        Open a scratch pad (Claude/scratch/), report where the thread 
 D scratch-write/  Capture current input into a pad, distilled per Claude/scratch-pad-format.txt, committed + pushed. Moved from DNATools 2026-10-21
 D scratch-drain/  Graduate a topic pad into a spec + plan items, mark it drained. Moved from DNATools 2026-10-21
 D fanout-writers/ Design-argue-build one item with N writer-subagents over the ICC maildir (Claude/scratch/icc/), the session as clock and sole pen. Moved from DNATools 2026-10-21
+D elmer/          Talk like Elmer Fudd for the session: full-quality work reported with R and L as W; code, commands, names, numbers and quotes exact. Brian 2026-12-26
