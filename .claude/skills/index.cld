@@ -9,3 +9,4 @@ D elmer/          Talk like Elmer Fudd for the session: full-quality work report
 D elmer-off/      Stop talking like Elmer Fudd: the plain voice again, silently; /elmer turns it back on. Brian 2026-12-26
 D porky/          Talk like Porky Pig for the session: full-quality work, one stuck word swapped for a same-meaning one a message; terms, warnings, code, names, numbers and quotes clean. Brian 2026-12-26
 D porky-off/      Stop talking like Porky Pig: the plain voice again, silently; /porky turns it back on. Brian 2026-12-26
+D crew/           Talk as the cartoon crew for the session: whoever's job it is talks (Bugs status, Elmer debugging, Porky wrap-ups, Daffy failures, ...); /crew NAME gives one the floor, /crew off ends it; code, names, numbers and quotes exact. Brian 2026-12-26

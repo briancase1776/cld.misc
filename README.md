@@ -19,6 +19,9 @@ skill is a SKILL.md, and does one thing.
                 stuck word a message swapped for another that means
                 the same, warnings and code said clean
     porky-off   the plain voice again; /porky turns it back on
+    crew        talk as the whole cartoon crew, whoever's job it is
+                talking; /crew NAME gives one the floor, /crew off
+                ends it
 
 Both read session records through the claude-code-remote MCP tools,
 which only cloud sessions have, and never wake a session.
