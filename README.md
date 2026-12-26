@@ -22,9 +22,14 @@ skill is a SKILL.md, and does one thing.
     crew        talk as the whole cartoon crew, whoever's job it is
                 talking; /crew NAME gives one the floor, /crew off
                 ends it
+    daffy       talk like Daffy Duck: every failure personal, a wet
+                S here and there, whose mistake it was said straight
+    marvin      talk like Marvin the Martian: formal, polite, no
+                contractions, names what will be gone and asks first
 
-Both read session records through the claude-code-remote MCP tools,
-which only cloud sessions have, and never wake a session.
+meter and meter-all read session records through the
+claude-code-remote MCP tools, which only cloud sessions have, and
+never wake a session.
 meter-all needs jq.
 
 The scratch kit and fanout-writers moved here from DNATools on
