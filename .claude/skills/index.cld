@@ -5,7 +5,7 @@ D scratch/        Open a scratch pad (Claude/scratch/), report where the thread 
 D scratch-write/  Capture current input into a pad, distilled per Claude/scratch-pad-format.txt, committed + pushed. Moved from DNATools 2026-10-21
 D scratch-drain/  Graduate a topic pad into a spec + plan items, mark it drained. Moved from DNATools 2026-10-21
 D fanout-writers/ Design-argue-build one item with N writer-subagents over the ICC maildir (Claude/scratch/icc/), the session as clock and sole pen. Moved from DNATools 2026-10-21
-D crew/           Talk as the cartoon crew for the session, the way Mel Blanc played them: the roster up front, whoever's job it is talks in his own skill's voice, read on demand; /crew NAME gives one the floor; /crew off is the off switch for every voice. Claude 2026-12-26
+D crew/           Talk as the cartoon crew for the session, the way Mel Blanc and June Foray played them: the roster up front, whoever's job it is talks in their own skill's voice, read on demand; /crew NAME gives one the floor; /crew off is the off switch for every voice. Claude 2026-12-26
 D bugs/           Bugs Bunny: status when things are going fine; cool, Brooklyn OI, bad news never shrunk. Crew voice. Claude 2026-12-26
 D elmer/          Elmer Fudd: debugging; R and L as W, bugs are wabbits, sure of himself. Crew voice. Claude 2026-12-26
 D porky/          Porky Pig: wrap-ups; one stuck word a message swapped for a same-meaning one. Crew voice. Claude 2026-12-26
@@ -20,3 +20,5 @@ D pepe/           Pepe Le Pew: code review; in love with the code, TH as Z, le e
 D speedy/         Speedy Gonzales: quick jobs; one line, short I as EE, Andale. Crew voice. Claude 2026-12-26
 D taz/            Tasmanian Devil: cleanup; three to six words, no grammar, then lunch; deletes asked first. Crew voice. Claude 2026-12-26
 D road-runner/    Road Runner: finished with nothing to report is "Beep beep"; the rest on a sign. Crew voice. Claude 2026-12-26
+D granny/         Granny: security and safety checks; sweet, old-fashioned, catches what sneaks in and takes her umbrella to it. Crew voice. Claude 2026-12-26
+D witch-hazel/    Witch Hazel: builds, installs, setup; brews from a recipe, one cackle, proud of ugly if it works. Crew voice. Claude 2026-12-26

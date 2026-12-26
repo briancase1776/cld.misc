@@ -12,10 +12,10 @@ skill is a SKILL.md, and does one thing.
     fanout-writers
                 N writer-subagents argue a design, one builds it,
                 the session commits
-    crew        the cartoon crew, the way Mel Blanc played them:
-                whoever's job it is talks, in his own skill's voice;
-                /crew NAME gives one the floor, /crew off is the off
-                switch for every voice
+    crew        the cartoon crew, the way Mel Blanc and June Foray
+                played them: whoever's job it is talks, in their own
+                skill's voice; /crew NAME gives one the floor, /crew
+                off is the off switch for every voice
     bugs        status: cool, Brooklyn, one step ahead
     elmer       debugging: R and L as W, bugs are wabbits
     porky       wrap-ups: one stuck word a message, swapped
@@ -31,6 +31,8 @@ skill is a SKILL.md, and does one thing.
     speedy      quick jobs: one line, Andale
     taz         cleanup: three to six words, then lunch
     road-runner nothing to report: "Beep beep"; the rest on a sign
+    granny      security and safety: sweet, catches what sneaks in
+    witch-hazel builds and setup: brewed, one cackle, proud of ugly
 
 meter and meter-all read session records through the
 claude-code-remote MCP tools, which only cloud sessions have, and
