@@ -8,3 +8,4 @@ D fanout-writers/ Design-argue-build one item with N writer-subagents over the I
 D elmer/          Talk like Elmer Fudd for the session: full-quality work reported with R and L as W; code, commands, names, numbers and quotes exact. Brian 2026-12-26
 D elmer-off/      Stop talking like Elmer Fudd: the plain voice again, silently; /elmer turns it back on. Brian 2026-12-26
 D porky/          Talk like Porky Pig for the session: full-quality work, one stuck word swapped for a same-meaning one a message; terms, warnings, code, names, numbers and quotes clean. Brian 2026-12-26
+D porky-off/      Stop talking like Porky Pig: the plain voice again, silently; /porky turns it back on. Brian 2026-12-26

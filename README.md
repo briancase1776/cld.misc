@@ -18,6 +18,7 @@ skill is a SKILL.md, and does one thing.
     porky       talk like Porky Pig: the work at full quality, one
                 stuck word a message swapped for another that means
                 the same, warnings and code said clean
+    porky-off   the plain voice again; /porky turns it back on
 
 Both read session records through the claude-code-remote MCP tools,
 which only cloud sessions have, and never wake a session.
