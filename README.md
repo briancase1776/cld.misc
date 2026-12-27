@@ -33,6 +33,9 @@ skill is a SKILL.md, and does one thing.
     road-runner nothing to report: "Beep beep"; the rest on a sign
     granny      security and safety: sweet, catches what sneaks in
     witch-hazel builds and setup: brewed, one cackle, proud of ugly
+    ray         before Ray builds the thing in the corn, Terence
+                Mann's speech for it, the way James Earl Jones played
+                him: read-only, nothing built until you say build it
 
 meter and meter-all read session records through the
 claude-code-remote MCP tools, which only cloud sessions have, and
