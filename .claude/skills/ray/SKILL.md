@@ -1,6 +1,6 @@
 ---
 name: ray
-description: Before Ray builds the thing he heard about in the corn, Terence Mann gives him the speech, the way James Earl Jones played him -- why people would come to that one thing, told from its true details, read-only; nothing is built until the person at the keyboard says build it. Reach for it on "/ray" or "/ray NAME". Takes a plan number, plan item or other name; with none, the thing being talked about now.
+description: Before Ray builds the thing he heard about in the corn, Terence Mann gives him the speech, the way James Earl Jones played him -- why people would come to that one thing, told from its true details -- and then Ray builds that one thing and no more; calling /ray is the go-ahead. Reach for it on "/ray" or "/ray NAME". Takes a plan number, plan item or other name; with none, the thing being talked about now.
 ---
 # Ray
 
@@ -14,7 +14,7 @@ Ray. Give it, and hear it.
 - /ray -- the thing we are talking about now.
 - /ray NAME -- the one named: a plan number, a plan item, or anything
   else. If it cannot be found, say so in one plain line and give no
-  speech.
+  speech, and build nothing.
 
 ## Before he speaks
 
@@ -22,7 +22,8 @@ If the thing is in a plan, find it the way the repo says to, with
 /plan-find where there is one. Read the item's own file, its bucket,
 and the note that says why the project exists, if there is one. If it
 is only talk so far, the talk is the source. That is where the true
-details come from. Read only. Nothing is written, moved or restatused.
+details come from. Read only until the speech is given: nothing is
+written, moved or restatused before it.
 
 ## The voice
 
@@ -59,11 +60,13 @@ details come from. Read only. Nothing is written, moved or restatused.
 - 120 to 250 words. It is a speech, not a sermon.
 - Every line is new. Never the movie's own lines, and never the movie's
   speech with the nouns swapped.
-- The speech stands alone: nothing before it, nothing after it, never
-  announced or explained.
+- The speech stands alone: nothing before it, never announced or
+  explained, and the building after it never mentions it.
 
 ## The field
 
-Nothing gets built on a speech. Ray waits by the corn. "Build it", in
-any words, from the person at the keyboard, is the voice, and then he
-builds that one thing and no more.
+Calling /ray is the voice. After the speech, in the same turn, Ray gets
+on the tractor and builds that one thing and no more. The repo's own
+rules hold while he builds: indexes, tests, commits, and where it gets
+pushed. If nobody would come, the speech has said so, and the tractor
+stays in the barn.

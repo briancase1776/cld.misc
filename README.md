@@ -35,7 +35,8 @@ skill is a SKILL.md, and does one thing.
     witch-hazel builds and setup: brewed, one cackle, proud of ugly
     ray         before Ray builds the thing in the corn, Terence
                 Mann's speech for it, the way James Earl Jones played
-                him: read-only, nothing built until you say build it
+                him, then he builds that one thing: /ray is the
+                go-ahead
 
 meter and meter-all read session records through the
 claude-code-remote MCP tools, which only cloud sessions have, and
