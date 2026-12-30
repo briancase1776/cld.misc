@@ -1,0 +1,2 @@
+INDEX droid/
+F index.html   The beeping droid, one self-contained page: beeps made in the browser (SOUND, TUNES), mood guessed from the words (WORDS), built-in replies (LINES), Claude's replies when run as an artifact with `sample`

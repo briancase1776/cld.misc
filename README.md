@@ -54,6 +54,16 @@ plan changes through /plan-write-back. DNATools' SessionStart hook
 still runs /scratch there, so a DNATools session needs this repo
 attached.
 
+## The droid
+
+droid/index.html is not a skill. It is a web page with a small droid
+on it: type something, it beeps back out loud, and the translation
+comes up on its screen. Open the file in a browser and it uses its
+built-in replies. Published as a Claude artifact that declares the
+`sample` capability, typed messages are answered by Claude, on the
+usage of whoever is looking at it. No keys, no accounts; the only
+thing it saves is the volume, in the browser.
+
 ## Licence
 
 MIT. See LICENCE.TXT.

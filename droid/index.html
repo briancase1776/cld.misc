@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Beeping droid</title>
+<meta name="claude:search" content="A little repair droid in a red desert that talks in beeps. Type anything, or press a button, and it whistles, moans, screams or blows a raspberry out loud while the translation comes up on its screen. A sound toy and chat with an astromech-style robot, drawn in coral, teal and cream.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=VT323&display=swap">
+<style>
+:root{color-scheme:dark;--coral:#f0683f;--teal:#0b3c40;--deep:#06282b;--cream:#fff1dc;--lamp:#ffe17a;--line:#2b6b6d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--teal);color:var(--cream);font:500 16px/1.5 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:100%}
+#scene{position:relative;overflow:hidden;background:var(--coral)}
+#scene>svg{position:absolute;inset:0;width:100%;height:100%}
+#scene>#droid{inset:auto 0 5%;height:min(76%,640px)}
+#console{display:flex;flex-direction:column;gap:16px;padding:clamp(18px,3vw,40px);overflow-y:auto}
+h1{margin:0;font-size:clamp(32px,3.6vw,46px);line-height:1.05;text-wrap:balance}
+#screen{background:var(--deep);border-radius:18px;padding:18px 20px 14px;box-shadow:inset 0 0 0 2px var(--line),inset 0 10px 24px #0006}
+#heard{margin:0 0 6px;font-size:15px;color:#a9d2cd;overflow-wrap:anywhere}
+#beeps{margin:0 0 8px;font-size:18px;line-height:1.3;color:#8fc9c4;overflow-wrap:anywhere;min-height:1.3em}
+#beeps span{transition:color .08s}#beeps .on{color:var(--lamp)}
+#say{margin:0;font:400 clamp(26px,2.5vw,32px)/1.12 VT323,ui-monospace,monospace;min-height:3.4em;overflow-wrap:anywhere}
+#say i{font-style:normal;opacity:0}
+#tools{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:15px}
+#tools label{display:flex;align-items:center;gap:10px;margin-left:auto}
+input[type=range]{width:110px;height:44px;accent-color:var(--lamp)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:12px;background:#17565a;padding:8px 14px}
+button:hover{background:#1f6a6e}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+form{display:flex;gap:10px}
+#msg{flex:1;font:inherit;color:var(--teal);background:var(--cream);border:0;border-radius:12px;padding:0 16px;height:52px}
+#msg::placeholder{color:#4d6e6c}
+#send{height:52px;padding:0 22px;background:var(--lamp);color:#2d2200;font-weight:700}#send:hover{background:#ffeba3}
+#picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#note{margin:0;font-size:14px;color:#a9d2cd}
+#past{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+h2{margin:0;font-size:18px}
+#log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#log button{width:100%;text-align:left;background:#0f484c;overflow-wrap:anywhere}#log button:hover{background:#17565a}
+#log b{display:block;font-weight:500;font-size:14px;color:#a9d2cd}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#body,#head,#face,#arm,#droidall{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform-box:view-box}
+#head{transform-origin:180px 176px}#droidall{transform-origin:180px 392px}#arm{transform-origin:258px 250px;transform:rotate(62deg)}
+#face{transform:translateX(calc(var(--look,0)*1px))}
+.happy #arm,.proud #arm{transform:rotate(-38deg)}
+.sad #head{transform:translateY(9px) rotate(-7deg)}.sad #droidall{transform:scaleY(.97)}
+.curious #head{transform:rotate(9deg)}
+.rude #droidall{transform:rotate(-3deg)}
+.happy.talk #droidall{animation:hop .34s ease-in-out infinite alternate}
+.proud.talk #droidall{animation:rock .3s ease-in-out infinite alternate}
+.alarm.talk #droidall{animation:shake .07s linear infinite alternate}
+@keyframes hop{to{transform:translateY(-14px)}}
+@keyframes rock{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes shake{from{transform:translateX(-5px) rotate(-1deg)}to{transform:translateX(5px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){#droid *{animation:none!important;transition:none!important}}
+@media(max-width:819px){
+ html,body,main{height:auto}main{display:block}
+ #scene{height:clamp(270px,42vh,400px)}#scene>#droid{height:88%;bottom:3%}
+ #console{overflow:visible;padding:20px 16px 36px;gap:14px}
+}
+@media(max-width:420px){#send{padding:0 16px}input[type=range]{width:84px}#picks button{padding:8px 6px}}
+</style></head><body>
+<main>
+<div id="scene">
+<svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e2502f"/><stop offset="1" stop-color="#ffb27d"/></linearGradient>
+ <linearGradient id="moon" x2="1" y2="1"><stop stop-color="#fff3dd"/><stop offset="1" stop-color="#ffd3a6"/></linearGradient></defs>
+ <rect width="800" height="900" fill="url(#sky)"/>
+ <circle cx="560" cy="330" r="190" fill="url(#moon)"/>
+ <g fill="#f7c295" opacity=".7"><circle cx="630" cy="260" r="26"/><circle cx="500" cy="215" r="15"/><ellipse cx="665" cy="375" rx="34" ry="28"/></g>
+ <circle cx="180" cy="250" r="34" fill="#ffd9b0"/>
+ <path d="M0 610C120 560 210 590 330 568S560 540 800 600V900H0z" fill="#ee8a5c"/>
+ <g fill="#c9553a"><path d="M60 622a46 46 0 0 1 92 0zM140 622a28 28 0 0 1 56 0z"/><rect x="100" y="546" width="5" height="40"/><rect x="205" y="584" width="20" height="40"/></g>
+ <path d="M0 640C170 590 260 660 420 640S690 600 800 650V900H0z" fill="#cf553a"/>
+ <path d="M0 640C170 590 260 660 420 640 300 690 190 640 0 700z" fill="#e06a48"/>
+ <path d="M0 760C200 690 340 760 500 740S720 710 800 730V900H0z" fill="#8f2f2b"/>
+ <g fill="#6f2125"><ellipse cx="90" cy="838" rx="58" ry="12"/><ellipse cx="700" cy="800" rx="44" ry="9"/></g>
+ <path d="M52 836c4-34 30-40 46-28s34 8 36 28z" fill="#b9473a"/><path d="M668 799c4-26 20-28 34-20s24 6 26 20z" fill="#b9473a"/>
+</svg>
+<svg id="droid" viewBox="0 0 360 410" role="img" aria-label="A small round-headed droid with one big eye, standing in a desert">
+ <defs>
+ <clipPath id="cb"><path d="M96 178h168v132q0 44-44 44h-80q-44 0-44-44z"/></clipPath>
+ <clipPath id="ch"><path d="M88 170C88 40 272 40 272 170z"/></clipPath>
+ <radialGradient id="eye" cx=".4" cy=".35"><stop stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffe17a"/><stop offset="1" stop-color="#e58a1f"/></radialGradient>
+ </defs>
+ <ellipse cx="200" cy="392" rx="150" ry="13" fill="#561a20"/>
+ <g id="droidall">
+  <g id="arm"><rect x="252" y="196" width="12" height="60" rx="6" fill="#b9c4be"/><path d="M244 170a16 16 0 0 0 28 0v22a14 14 0 0 1-28 0z" fill="#dfe6df"/></g>
+  <g id="treads"><path d="M70 214h34v50H70zM256 214h34v50h-34z" fill="#0a4a4d"/>
+   <path d="M44 394c-10 0-14-10-10-20l24-104c4-16 12-24 26-24h18v148zM316 394c10 0 14-10 10-20l-24-104c-4-16-12-24-26-24h-18v148z" fill="#12696b"/>
+   <path d="M44 394c-10 0-14-10-10-20l24-104c4-16 12-24 26-24h4L58 394z" fill="#2c8d8a"/>
+   <rect x="28" y="364" width="84" height="30" rx="15" fill="#22282b"/><rect x="248" y="364" width="84" height="30" rx="15" fill="#22282b"/>
+   <g fill="#7d8886"><circle cx="46" cy="379" r="8"/><circle cx="70" cy="379" r="8"/><circle cx="94" cy="379" r="8"/><circle cx="266" cy="379" r="8"/><circle cx="290" cy="379" r="8"/><circle cx="314" cy="379" r="8"/></g></g>
+  <g id="body" clip-path="url(#cb)"><rect x="96" y="178" width="168" height="180" fill="#fbead0"/>
+   <path d="M214 178h50v180h-90c34-20 44-90 40-180z" fill="#dfc4a2"/><rect x="96" y="178" width="9" height="180" fill="#fffaf0"/>
+   <rect x="96" y="196" width="168" height="12" fill="#12696b"/>
+   <rect x="120" y="222" width="58" height="74" rx="8" fill="#12696b"/><rect x="120" y="222" width="58" height="8" rx="4" fill="#2c8d8a"/>
+   <g id="grille" fill="#ffe17a"></g>
+   <rect x="192" y="222" width="50" height="32" rx="6" fill="#e2502f"/><rect x="198" y="234" width="38" height="4" rx="2" fill="#8f2f2b"/><rect x="198" y="243" width="38" height="4" rx="2" fill="#8f2f2b"/>
+   <circle cx="206" cy="278" r="12" fill="#22282b"/><circle cx="206" cy="278" r="5" fill="#7d8886"/><circle cx="234" cy="278" r="7" fill="#12696b"/>
+   <path d="M120 314h122" stroke="#b99a77" stroke-width="3"/><rect x="150" y="324" width="60" height="14" rx="7" fill="#b99a77"/></g>
+  <g id="head"><path d="M236 78l22-44" stroke="#b9c4be" stroke-width="5" stroke-linecap="round"/><circle id="tip" cx="260" cy="30" r="8" fill="#e2502f"/>
+   <rect x="104" y="166" width="152" height="14" fill="#22282b"/>
+   <g clip-path="url(#ch)"><rect x="80" y="40" width="200" height="132" fill="#12696b"/><path d="M212 40h70v132h-60c18-40 14-90-10-132z" fill="#0b5053"/><path d="M88 170C88 100 120 74 160 70 118 90 106 120 104 170z" fill="#3fa19c"/>
+    <g id="face"><rect x="60" y="150" width="240" height="8" fill="#fbead0"/>
+     <rect x="60" y="92" width="44" height="38" rx="6" fill="#fbead0"/><rect x="256" y="92" width="44" height="38" rx="6" fill="#dfc4a2"/>
+     <circle cx="176" cy="116" r="33" fill="#fbead0"/><circle cx="176" cy="116" r="26" fill="#22282b"/><circle id="lamp" cx="176" cy="116" r="17" fill="url(#eye)"/><circle cx="170" cy="109" r="5" fill="#fff"/>
+     <circle id="dot" cx="228" cy="128" r="8" fill="#e2502f"/><rect x="216" y="100" width="24" height="9" rx="4" fill="#0a3436"/></g></g></g>
+ </g>
+</svg>
+</div>
+<section id="console">
+ <h1>Say something to the droid</h1>
+ <div id="screen"><p id="heard" hidden></p><p id="beeps" aria-hidden="true"></p><p id="say"></p>
+  <div id="tools"><button id="again" type="button">Play again</button><label for="vol">Volume<input id="vol" type="range" min="0" max="100" value="70"></label></div></div>
+ <form id="f"><label class="sr" for="msg">Your message</label><input id="msg" maxlength="300" autocomplete="off" placeholder="Type anything, even an insult"><button id="send">Send</button></form>
+ <div id="picks"></div>
+ <p id="note">Replies are built in.</p>
+ <div id="past" hidden><h2>Earlier</h2><button id="clear" type="button">Clear</button></div>
+ <ol id="log"></ol>
+ <p class="sr" id="live" aria-live="polite"></p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),scene=$('scene'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+// What the droid says when Claude isn't answering, by mood.
+const LINES={
+ happy:["Best thing I've heard since my last oil change.","Excellent. I am doing a lap.","I knew it would work. I told the toaster so this morning.","Good. Celebrate now. I'll stand guard and also celebrate."],
+ sad:["Oh. I'm going to face the wall and dim my lights for a minute.","That's rotten. I'd hug you, but this arm is mostly wrench.","I'm sorry. I'll stay right here. I'm very good at staying.","I don't have a tool for that. I checked twice."],
+ curious:["Probably. If not, hand me a screwdriver and look away.","I'll find out. Nobody touch anything I haven't touched first.","Go on. I'm recording this, and my opinion of it.","The short answer is yes. The long answer has sparks."],
+ rude:["I've had nicer things said to me by a vending machine.","I'm opening your garage door at 3 a.m. Every night.","Bold talk from somebody who can't even plug into a wall.","Noted. I have moved you to the bottom of the rescue list."],
+ alarm:["Everybody behind me! I'm short, so crouch!","Found the problem! It's big! I'm going in!","Doors sealed, lights out, wheels moving! Why are you still standing there?","I said this would happen! I said it in beeps, but I said it!"],
+ proud:["Correct. Say it again, slower. I'm recording.","I know. I also fixed your clock while you were talking.","Finally, somebody who understands engineering.","Thank you. Please tell the others. Loudly."]
+};
+const PICKS=[
+ ['Good news','happy',["We won!","It worked on the first try!","There's cake."]],
+ ['Bad news','sad',["We're out of batteries.","The trip got cancelled.","I dropped your favorite wrench down a well."]],
+ ['Insult it','rude',["You're a trash can with wheels.","My blender is smarter than you.","I'm not that impressed."]],
+ ['Ask it something','curious',["Can you fix my car?","Is it safe in there?","What does this button do?"]],
+ ['Scare it','alarm',["Something's moving behind you!","The engine's on fire!","Run!"]],
+ ['Praise it','proud',["You're the bravest droid I know.","You saved everybody back there.","Good droid."]]
+];
+const WORDS=[
+ ['rude',/\b(stupid|dumb|idiot|useless|trash|garbage|junk|scrap|ugly|hate you|shut up|bucket|rust\w*|sucks?|lame|boring|loser|toaster|blender|vacuum|not (that )?impressed|smells?)\b/i],
+ ['alarm',/\b(fire|help|danger|run|explo\w+|look out|watch out|attack\w*|emergency|monster|bomb|behind you|crash\w*|alarm)\b|!!/i],
+ ['sad',/\b(sad|died|dead|lost|broken?|sorry|cry\w*|miss(ed)?|fail\w*|cancel\w*|goodbye|bad|sick|tired|lonely|worst)\b/i],
+ ['proud',/\b(good (job|droid|robot|boy|girl)|love you|cute|clever|smart|thanks?|thank you|brave\w*|amazing|awesome|genius|hero|cool)\b/i],
+ ['happy',/\b(won|win|great|yay|happy|party|birthday|pizza|cake|passed|hooray|good|worked|fun|hello|hi|hey)\b/i],
+ ['curious',/\?|^(who|what|why|when|where|how|can|do|is|are|will)\b/i]];
+const guess=t=>(WORDS.find(w=>w[1].test(t))||['curious'])[0];
+
+// Same words, same beeps: every sound comes from a seed made of the text.
+const seeded=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const one=(r,a)=>a[Math.floor(r()*a.length)];
+const SOUND={
+ boop:r=>({w:one(r,['boop','bip','dep','bop']),d:.09+r()*.05,p:[[0,700+r()*900]]}),
+ low:r=>({w:one(r,['doo','bohp','dum']),d:.17,p:[[0,420+r()*120],[1,340]]}),
+ up:r=>({w:one(r,['bweep','fweep','whip','bwee']),d:.15+r()*.1,p:[[0,520+r()*400],[1,1700+r()*900]]}),
+ big:r=>({w:one(r,['WHEEP','WHEEEE','FWEEEP']),d:.34+r()*.12,p:[[0,650],[.35,1500+r()*400],[.5,1250],[1,3000+r()*500]]}),
+ down:r=>({w:one(r,['pyoo','bwow','dweeo']),d:.24+r()*.1,p:[[0,2300+r()*500],[1,520]]}),
+ chirp:r=>{const n=4+Math.floor(r()*4);return{w:one(r,['bidibip','diddlip','tikatik','bribrip']),d:n*.045,step:1,p:Array.from({length:n},(_,i)=>[i/n,900+Math.floor(r()*9)*220])}},
+ trill:r=>({w:one(r,['drrrip','wrrrl','brrrip']),d:.3+r()*.15,p:[[0,1200+r()*400],[1,1700+r()*500]],lfo:[17+r()*8,380,'square']}),
+ ask:r=>({w:one(r,['weeep?','boo-weep?','whuh-eep?']),d:.42,p:[[0,620],[.35,560],[.6,900],[1,2500+r()*400]]}),
+ moan:r=>({w:one(r,['dwoooooo','oooohhh','bwaaaooo']),d:1+r()*.35,p:[[0,880+r()*120],[.25,760],[1,190]],lfo:[5.5,26,'sine']}),
+ razz:r=>({w:one(r,['BZZZRT','PBBBBT','BRRRAPP']),d:.42+r()*.15,type:'sawtooth',p:[[0,150],[1,88]],buzz:27+r()*8,bp:620}),
+ scream:r=>({w:one(r,['WAAAAAOW','WAAAAUGH','EEEYAAAA']),d:1+r()*.2,p:[[0,900],[.12,2900],[.5,2300],[1,650]],lfo:[11,520,'sine']})
+};
+const TUNES={
+ happy:['up boop chirp big','chirp up up big','boop boop trill big','trill chirp big'],
+ sad:['low moan','boop low moan','down moan'],
+ curious:['boop chirp ask','trill ask','boop boop ask','chirp up ask'],
+ rude:['razz','razz boop down','chirp razz','down razz razz'],
+ alarm:['scream chirp chirp','scream down up','boop scream chirp'],
+ proud:['trill up boop big','boop trill chirp up','up down trill big'],
+ think:['chirp boop','trill boop','boop chirp']
+};
+const phrase=(text,mood)=>{const r=seeded(mood+text);return one(r,TUNES[mood]).split(' ').map(k=>SOUND[k](r))};
+
+let ac,master,meter,wave,voice,timers=[];
+const loud=()=>($('vol').value/100)**2*.9;
+function wake(){
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;
+  ac=new A();master=ac.createGain();master.gain.value=loud();meter=ac.createAnalyser();meter.fftSize=512;
+  const squash=ac.createDynamicsCompressor(),echo=ac.createDelay(.5),wet=ac.createGain(),back=ac.createGain();
+  echo.delayTime.value=.11;wet.gain.value=.16;back.gain.value=.28;
+  master.connect(squash);master.connect(echo);echo.connect(back);back.connect(echo);echo.connect(wet);wet.connect(squash);squash.connect(ac.destination);
+  wave=ac.createPeriodicWave(new Float32Array(5),new Float32Array([0,1,.22,.13,.05]))}
+ if(ac.state!=='running')ac.resume().catch(()=>{});
+ return true}
+function tone(n,t,out){
+ const o=ac.createOscillator(),g=ac.createGain(),end=t+n.d,all=[o];
+ n.type?o.type=n.type:o.setPeriodicWave(wave);
+ n.p.forEach(([x,f],i)=>i&&!n.step?o.frequency.exponentialRampToValueAtTime(f,t+x*n.d):o.frequency.setValueAtTime(f,t+x*n.d));
+ const wob=(rate,depth,type,to)=>{const l=ac.createOscillator(),a=ac.createGain();l.type=type;l.frequency.value=rate;a.gain.value=depth;l.connect(a);a.connect(to);all.push(l)};
+ if(n.lfo)wob(...n.lfo,o.frequency);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.008);g.gain.setValueAtTime(.55,Math.max(t+.01,end-.05));g.gain.linearRampToValueAtTime(0,end);
+ let last=g;o.connect(g);
+ if(n.buzz){const b=ac.createGain();b.gain.value=.5;wob(n.buzz,.5,'square',b.gain);last.connect(b);last=b}
+ if(n.bp){const b=ac.createBiquadFilter();b.type='bandpass';b.frequency.value=n.bp;b.Q.value=.7;const up=ac.createGain();up.gain.value=1.3;last.connect(b);b.connect(up);last=up}
+ last.connect(out);for(const x of all){x.start(t);x.stop(end+.02)}}
+function hush(){timers.forEach(clearTimeout);timers=[];scene.classList.remove('talk');
+ if(voice){const v=voice;voice=null;v.gain.setTargetAtTime(0,ac.currentTime,.015);setTimeout(()=>v.disconnect(),120)}}
+function play(notes,each,done){
+ hush();const ok=wake();let at=.06;
+ if(ok){voice=ac.createGain();voice.connect(master);voice.connect(meter)}
+ scene.classList.add('talk');
+ notes.forEach((n,i)=>{if(ok)tone(n,ac.currentTime+at,voice);const a=at;timers.push(setTimeout(()=>each?.(i),a*1000));at+=n.d+.055});
+ timers.push(setTimeout(()=>{scene.classList.remove('talk');each?.(-1);done?.()},at*1000));glow()}
+
+// The eye, the antenna and the grille follow the sound.
+$('grille').innerHTML=[0,1,2,3,4].map(i=>`<rect x="${128+i*9}" y="240" width="5" height="46" rx="2.5"/>`).join('');
+const bars=[...$('grille').children],buf=new Uint8Array(256);let raf=0;
+function light(v,f){$('lamp').setAttribute('r',15+v*9);$('tip').setAttribute('fill',v>.12?'#ffe17a':'#e2502f');$('dot').setAttribute('fill',v>.3?'#fff1dc':'#e2502f');
+ bars.forEach((b,i)=>{const h=5+Math.min(1,v*(.6+.7*(f?f[4+i*5]/255:0)))*46;b.setAttribute('height',h);b.setAttribute('y',263-h/2)})}
+function glow(){cancelAnimationFrame(raf);const step=()=>{if(!voice||!meter||!scene.classList.contains('talk'))return light(0);
+ meter.getByteTimeDomainData(buf);let m=0;for(const x of buf)m=Math.max(m,Math.abs(x-128)/64);meter.getByteFrequencyData(buf);light(Math.min(1,m),buf);raf=requestAnimationFrame(step)};step()}
+light(0);
+
+let log=[],now=null,sample=null,ctl=null;
+const HELLO={you:'',mood:'curious',screen:"Press a button or type something. I've been standing in this desert for ages."};
+const mood=m=>{scene.className=m;scene.style.setProperty('--look',m==='rude'?46:m==='sad'?-22:m==='think'?30:0)};
+const heard=t=>{$('heard').hidden=!t;$('heard').textContent=t?'You: '+t:''};
+function show(e,sound){
+ now=e;mood(e.mood);heard(e.you);const notes=phrase(e.screen,e.mood);
+ $('beeps').replaceChildren(...notes.flatMap((n,i)=>{const s=document.createElement('span');s.textContent=i?n.w:n.w[0].toUpperCase()+n.w.slice(1);return i?['-',s]:[s]}));
+ const spans=[...$('beeps').children],seen=document.createElement('span'),rest=document.createElement('i'),say=$('say');say.replaceChildren(seen,rest);
+ const cut=k=>{seen.textContent=e.screen.slice(0,k);rest.textContent=e.screen.slice(k)};
+ if(!sound||calm.matches)cut(e.screen.length);else cut(0);
+ if(!sound)return;
+ $('live').textContent=e.screen;
+ play(notes,i=>spans.forEach((s,j)=>s.classList.toggle('on',i===j)));
+ if(!calm.matches)for(let k=1;k<=e.screen.length;k+=2)timers.push(setTimeout(()=>cut(k+1),120+k*17))}
+function list(){
+ $('past').hidden=log.length<2;
+ $('log').replaceChildren(...log.slice(0,-1).reverse().map(e=>{const li=document.createElement('li'),b=document.createElement('button'),y=document.createElement('b');b.type='button';y.textContent='You: '+e.you;b.append(y,e.screen);b.onclick=()=>show(e,true);li.append(b);return li}))}
+function add(e){log.push(e);log=log.slice(-30);list();show(e,true)}
+const fresh=m=>{const used=log.slice(-12).map(e=>e.screen),left=LINES[m].filter(x=>!used.includes(x));const a=left.length?left:LINES[m];return a[Math.floor(Math.random()*a.length)]};
+const local=t=>{const m=guess(t);add({you:t,mood:m,screen:fresh(m)})};
+
+const RULES=`You write the translation screen for a small repair droid. The droid speaks only in beeps and whistles; the screen shows what the beeps meant. Someone is talking to the droid now.
+The droid is brave, stubborn, loyal, handy with machines, full of opinions, and never knows it is being funny. It is an original character: never name, quote or borrow from any film. When insulted it is rude right back, about the insult and never cruel, with no swearing. Asked a real question, it gives a correct answer in its own way, or says it doesn't know. If someone seems to be in real trouble, it drops the act and says plainly and kindly to get help from a person.
+Answer what was actually said. One or two short sentences, at most 30 words, plain text, no beep sounds spelled out.
+Reply with only JSON: {"mood":"happy"|"sad"|"curious"|"rude"|"alarm"|"proud","screen":"..."}. The mood is the droid's own.`;
+const ON='What you type is answered by Claude, using your Claude usage. The six buttons are built in.';
+function busy(on){$('send').textContent=on?'Stop':'Send';document.querySelectorAll('#picks button,#log button,#again').forEach(b=>b.disabled=on)}
+async function ask(t){
+ const mine=ctl=new AbortController();busy(true);mood('think');heard(t);$('note').textContent=ON;
+ $('beeps').textContent='…';$('say').textContent='Listening…';
+ play(phrase(t,'think'));
+ const said=[{role:'user',content:RULES},...log.slice(-6).flatMap(e=>[{role:'user',content:e.you},{role:'assistant',content:JSON.stringify({mood:e.mood,screen:e.screen})}]),{role:'user',content:t}];
+ try{const a=await sample.json(said,{signal:mine.signal,cache:false,effort:'low'}),s=typeof a?.screen==='string'?a.screen.trim().slice(0,260):'';
+  if(!s)throw{code:'invalid_json'};
+  busy(false);$('note').textContent=ON;add({you:t,mood:LINES[a.mood]?a.mood:guess(t),screen:s})}
+ catch(e){busy(false);
+  if(e?.code==='cancelled'){hush();show(now||HELLO,false);$('msg').value=$('msg').value||t}
+  else{if(/^(not_granted|sampling_disabled|not_declared|capability_\w+)$/.test(e?.code)){sample=null;$('note').textContent='Replies are built in.'}
+   else $('note').textContent=e?.code==='rate_limited'?'Claude is busy or your usage limit is reached, so that reply was built in. Try again later.':'Claude did not answer, so that reply was built in. Send it again to retry.';
+   local(t)}}
+ finally{if(ctl===mine)ctl=null}}
+
+$('picks').innerHTML=PICKS.map((p,i)=>`<button type="button" id="pick${i}">${p[0]}</button>`).join('');
+const turn=PICKS.map(()=>0);
+PICKS.forEach(([,m,says],i)=>$('pick'+i).onclick=()=>add({you:says[turn[i]++%says.length],mood:m,screen:fresh(m)}));
+$('f').onsubmit=e=>{e.preventDefault();if(ctl)return ctl.abort();const t=$('msg').value.trim();if(!t)return $('msg').focus();wake();$('msg').value='';sample?ask(t):local(t)};
+$('again').onclick=()=>now&&show(now,true);
+$('clear').onclick=()=>{log=[];list();hush();show(HELLO,false)};
+$('vol').oninput=()=>{store.set('droid-vol',$('vol').value);if(ac)master.gain.setTargetAtTime(loud(),ac.currentTime,.02)};
+$('vol').onchange=()=>{if(!scene.classList.contains('talk')&&!ctl)play([SOUND.boop(Math.random)])};
+addEventListener('pointermove',e=>{if(calm.matches||scene.classList.contains('talk')||/rude|sad|think/.test(scene.className))return;const b=scene.getBoundingClientRect();scene.style.setProperty('--look',Math.max(-34,Math.min(34,(e.clientX-b.left-b.width/2)/12)))});
+
+function start(d){
+ d=d||{};log=Array.isArray(d.log)?d.log:[];if(d.msg)$('msg').value=d.msg;const v=store.get('droid-vol');if(v!==null&&v>=0&&v<=100)$('vol').value=v;
+ list();show(log[log.length-1]||HELLO,false)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({log,msg:$('msg').value}));
+hot?.ready?hot.ready(start):start(hot?.data);
+window.claude?.use?.('sample').then(s=>{if(s){sample=s;$('note').textContent=ON}}).catch(()=>{});
+}
+</script></body></html>
