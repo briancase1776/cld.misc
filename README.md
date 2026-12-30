@@ -37,6 +37,9 @@ skill is a SKILL.md, and does one thing.
                 Mann's speech for it, the way James Earl Jones played
                 him, then he builds that one thing: /ray is the
                 go-ahead
+    r2d2        beeps that fit the news, the translation under them in
+                plain words; not one of the crew, /crew off turns him
+                off too
 
 meter and meter-all read session records through the
 claude-code-remote MCP tools, which only cloud sessions have, and
