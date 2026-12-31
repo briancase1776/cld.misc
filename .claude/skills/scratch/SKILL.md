@@ -1,6 +1,6 @@
 ---
 name: scratch
-description: Open a scratch pad, report where the thread left off, and ARM the session (fare mode) -- from then on Brian's ideas are captured to the pad at every natural pause, unprompted. Reach for it on "open the layers pad", "where were we on <topic>", "pick up the <topic> thread", or FIRST THING in any talk-it-out / rambling session (Sonnet sessions especially): open the pad BEFORE the rambling starts. Takes a topic name; with no argument, lists every pad and its status.
+description: Open a scratch pad and report where the thread left off. Only when Brian asks for a pad -- "open the layers pad", "list the pads", "where were we on the layers pad". It captures nothing; what he talks through goes in a ramblings node where the repo has a plan. Takes a topic name; with no argument, lists every pad and its status.
 ---
 Purpose: boot a cross-session (cross-model) conversation from its pad
 instead of from memory nobody has. The pads live in Claude/scratch/
@@ -22,13 +22,11 @@ Procedure:
    - Pad exists: read it fully. Report: STATUS, "Where the thread is"
      verbatim, the open questions, any contradictions awaiting ruling.
      Then let Brian talk -- the pad boots the thread, it does not
-     replace it -- but the session is now ARMED (fare mode, per the
-     spec): from here until wrap, Brian's substantive input IS pad
-     input. At each natural pause (his "ok", a topic shift, a lull),
-     run the /scratch-write procedure for this pad -- distill,
-     preview, commit, push -- WITHOUT waiting to be asked. Do not let
-     ramblings scroll by uncaptured; that is the leak this mode
-     exists to kill.
+     replace it. Opening a pad captures nothing: /scratch-write runs
+     when he asks for it and not before. Fare mode is retired, whatever
+     Claude/scratch-pad-format.txt or a startup hook still says of it
+     (Brian 2026-12-31: "ramblings are better what i say is in the
+     plan").
    - Pad is drained: say so and point at where it graduated (the
      STATUS line carries the pointer). Do not reopen without Brian
      saying to.
@@ -41,6 +39,4 @@ Procedure:
    reflects origin, not a stale clone.
 
 Scope guard: READ-ONLY in itself -- this skill prints; it never edits
-a pad, never creates one, never changes STATUS. The fare mode it arms
-does its writing through /scratch-write's procedure and scope, not
-this skill's.
+a pad, never creates one, never changes STATUS.

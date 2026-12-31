@@ -1,6 +1,6 @@
 ---
 name: scratch-write
-description: Capture the current input into a scratch pad, organized, committed, pushed. Fire it UNPROMPTED whenever Brian jots or rambles ideas and a pad is open (fare mode) -- at each natural pause, do not wait for a capture phrase. Also on explicit asks ("get this down", "pad that", "capture this before i lose it") and multi-item dumps (session pad, capture-first, so no thread drops). Takes a topic name, or "session" for the session pad; with no argument, infers the pad from context and confirms inline.
+description: Capture the current input into a scratch pad, organized, committed, pushed. Only when Brian asks for a pad -- "pad that", "put this on the layers pad". An open pad is not a request. Takes a topic name, or "session" for the session pad; with no argument, infers the pad from context and confirms inline.
 ---
 Purpose: the write side of the pads -- Brian's scattered input becomes
 organized distillate NOW, while it is still in front of us, so nothing
@@ -12,7 +12,9 @@ it cold.
 Procedure:
 
 1. Read Claude/scratch-pad-format.txt FIRST -- this skill PRODUCES
-   the format, so it cites the spec, never paraphrases it.
+   the format, so it cites the spec, never paraphrases it. Its fare
+   mode is retired: one ask is one capture, and nothing after it is
+   captured until Brian asks again.
 
 2. Resolve the target pad from $ARGUMENTS (or infer from what is
    being captured; confirm the inference inline in one line). "session"

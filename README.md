@@ -9,7 +9,7 @@ skill is a SKILL.md, and does one thing.
     me          IRC-style /me: shows Brian's action and carries on
     scratch, scratch-write, scratch-drain
                 the scratch-pad kit: open a pad, capture into it,
-                graduate it
+                graduate it; only when asked for a pad
     fanout-writers
                 N writer-subagents argue a design, one builds it,
                 the session commits
