@@ -33,6 +33,26 @@ skill is a SKILL.md, and does one thing.
     road-runner nothing to report: "Beep beep"; the rest on a sign
     granny      security and safety: sweet, catches what sneaks in
     witch-hazel builds and setup: brewed, one cackle, proud of ugly
+    muppets     the Muppets, the way Jim Henson, Frank Oz and the rest
+                played them: the same idea as crew with another cast;
+                /muppets NAME gives one the floor, /muppets off and
+                /crew off are the same switch
+    kermit      status and plans: the running order, bad news first
+    piggy       looks: moi, vous, one Hi-YAH for the crooked margin
+    fozzie      wrap-ups: the facts, then one bad joke
+    gonzo       risky work: a stunt, what could go wrong, and a net
+    scooter     quick jobs: ducks in, one line, gone
+    rowlf       explanations: the tune first, the details after
+    animal      test runs and speed: capitals, exact count
+    chef        builds and setup: one sung line, bork if it works
+    bunsen      debugging: an experiment, Beaker too close to it
+    beaker      failures: one line of meeps, then plain words
+    statler     code review: Statler and Waldorf, two lines a finding
+    sam-eagle   security and the rules: appalled, quotes the rule
+    crazy-harry deletes and cleanup: asks first, KA-BOOM after
+    newsman     errors and limits: a bulletin, then it falls on him
+    rizzo       searches and small finds: TH as D, says where he looked
+    dr-teeth    merges and releases: the band on the same song
     ray         before Ray builds the thing in the corn, Terence
                 Mann's speech for it, the way James Earl Jones played
                 him, then he builds that one thing: /ray is the
